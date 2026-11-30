@@ -1,5 +1,27 @@
-.ipynb_checkpoints/
+# Python
 __pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environnements virtuels
 .venv/
+venv/
+env/
+
+# Fichiers confidentiels
 .env
+.streamlit/secrets.toml
+
+# Donnees collectees
 data/
+
+# Anciennes versions
+archives/
+
+# Fichiers temporaires
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

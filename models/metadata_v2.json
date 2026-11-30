@@ -1,0 +1,24 @@
+{
+    "modele": "XGBoost",
+    "annee_reference": 2026,
+    "nombre_variables": 13,
+    "variables": [
+        "marque",
+        "modele",
+        "age_voiture",
+        "kilometrage",
+        "km_par_an",
+        "carburant",
+        "transmission",
+        "puissance_fiscale",
+        "cylindree",
+        "couleur",
+        "localisation",
+        "etat",
+        "carrosserie"
+    ],
+    "mae": 15367.886134350394,
+    "rmse": 24777.774565472773,
+    "r2": 0.7520754682341974,
+    "mape": 39.7806801259924
+}
