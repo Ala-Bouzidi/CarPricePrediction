@@ -9,7 +9,6 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import plotly.express as px
-import plotly.graph_objects as go
 import matplotlib.pyplot as plt
 import shap
 
@@ -29,7 +28,7 @@ from reportlab.platypus import (
 # ==========================================================
 
 st.set_page_config(
-    page_title="AutoPredict TN V3",
+    page_title="AutoPredict TN",
     page_icon="🚘",
     layout="wide"
 )
@@ -58,6 +57,7 @@ st.markdown("""
 
 .stApp {
     background-color: #F5F8FC;
+    color: #17365D;
 }
 
 [data-testid="stSidebar"] {
@@ -76,11 +76,22 @@ h1, h2, h3 {
     border-left: 5px solid #3276B5;
 }
 
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"] {
+    color: #17365D;
+}
+
 .stButton > button {
     background-color: #17365D;
     color: white;
     border-radius: 8px;
     padding: 10px 25px;
+    border: none;
+}
+
+.stButton > button:hover {
+    background-color: #3276B5;
+    color: white;
 }
 
 .resultat-prix {
@@ -90,6 +101,15 @@ h1, h2, h3 {
     border-radius: 14px;
     text-align: center;
     margin: 15px 0;
+}
+
+.resultat-prix h1 {
+    color: white !important;
+    font-size: 48px;
+}
+
+.resultat-prix p {
+    color: white !important;
 }
 
 </style>
@@ -135,7 +155,7 @@ try:
 
 except Exception as e:
 
-    st.error(f"Erreur de chargement : {e}")
+    st.error(f"Erreur de chargement des ressources : {e}")
     st.stop()
 
 
@@ -145,20 +165,27 @@ ANNEE_REFERENCE = metadata.get(
     "annee_reference", 2026
 )
 
-NOM_MODELE = metadata.get(
-    "modele", "XGBoost V3 optimise"
-)
+NOM_MODELE = "XGBoost optimisé"
 
 if not set(FEATURES).issubset(df.columns):
 
-    st.error("Les variables du dataset et du modèle ne correspondent pas.")
+    st.error(
+        "Les ressources nécessaires au modèle "
+        "ne sont pas compatibles."
+    )
+
     st.stop()
+
+# Verification interne de la qualite des donnees
 
 if df["localisation"].astype(str).str.strip().str.lower().eq(
     "voitures"
 ).any():
 
-    st.error("Le dataset contient encore des localisations incorrectes.")
+    st.error(
+        "Les données disponibles ne sont pas valides."
+    )
+
     st.stop()
 
 # ==========================================================
@@ -191,7 +218,10 @@ def predire(entree):
     prediction = float(model.predict(X)[0])
 
     if not np.isfinite(prediction) or prediction <= 0:
-        raise ValueError("Le prix calculé est non valide.")
+
+        raise ValueError(
+            "Le prix calculé est non valide."
+        )
 
     return prediction
 
@@ -208,10 +238,14 @@ def options_categorie(colonne):
 
     options = sorted(options)
 
-    return [
-        v for v in options
-        if v.lower().strip() != "voitures"
-    ]
+    if colonne == "localisation":
+
+        options = [
+            v for v in options
+            if v.lower().strip() != "voitures"
+        ]
+
+    return options or ["inconnu"]
 
 
 df["gamme"] = pd.cut(
@@ -260,6 +294,7 @@ def expliquer_prediction(entree):
     X_transforme = preprocessing.transform(X)
 
     if hasattr(X_transforme, "toarray"):
+
         X_transforme = X_transforme.toarray()
 
     X_transforme = np.asarray(
@@ -295,7 +330,7 @@ def generer_pdf(entree, prix, contributions=None):
 
     elements.append(
         Paragraph(
-            "AutoPredict TN V3",
+            "AutoPredict TN",
             styles["Title"]
         )
     )
@@ -332,15 +367,41 @@ def generer_pdf(entree, prix, contributions=None):
 
     elements.append(Spacer(1, 20))
 
+    elements.append(
+        Paragraph(
+            "Caractéristiques du véhicule",
+            styles["Heading2"]
+        )
+    )
+
+    noms_champs = {
+
+        "marque": "Marque",
+        "modele": "Modèle",
+        "age_voiture": "Âge du véhicule",
+        "kilometrage": "Kilométrage",
+        "km_par_an": "Kilométrage annuel",
+        "carburant": "Carburant",
+        "transmission": "Transmission",
+        "puissance_fiscale": "Puissance fiscale",
+        "cylindree": "Cylindrée",
+        "couleur": "Couleur",
+        "localisation": "Localisation",
+        "etat": "État du véhicule",
+        "carrosserie": "Carrosserie"
+
+    }
+
     lignes = [["Caractéristique", "Valeur"]]
 
     for cle, valeur in entree.items():
 
         if isinstance(valeur, (float, np.floating)):
+
             valeur = round(float(valeur), 2)
 
         lignes.append([
-            cle.replace("_", " ").capitalize(),
+            noms_champs.get(cle, cle),
             str(valeur)
         ])
 
@@ -362,14 +423,19 @@ def generer_pdf(entree, prix, contributions=None):
          "Helvetica-Bold"),
 
         ("ROWBACKGROUNDS", (0, 1), (-1, -1),
-         [colors.white, colors.HexColor(BLEU_CLAIR)]),
+         [
+             colors.white,
+             colors.HexColor(BLEU_CLAIR)
+         ]),
 
         ("GRID", (0, 0), (-1, -1),
          0.4, colors.lightgrey),
 
         ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
 
-        ("TOPPADDING", (0, 0), (-1, -1), 8)
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
 
     ]))
 
@@ -386,14 +452,14 @@ def generer_pdf(entree, prix, contributions=None):
 
     elements.append(
         Paragraph(
-            f"Modèle : {NOM_MODELE}",
+            f"Modèle prédictif : {NOM_MODELE}",
             styles["Normal"]
         )
     )
 
     elements.append(
         Paragraph(
-            f"R2 : {metadata['r2']:.3f}",
+            f"Coefficient R2 : {metadata['r2']:.3f}",
             styles["Normal"]
         )
     )
@@ -401,6 +467,20 @@ def generer_pdf(entree, prix, contributions=None):
     elements.append(
         Paragraph(
             f"MAE : {fmt_dt(metadata['mae'])}",
+            styles["Normal"]
+        )
+    )
+
+    elements.append(
+        Paragraph(
+            f"RMSE : {fmt_dt(metadata['rmse'])}",
+            styles["Normal"]
+        )
+    )
+
+    elements.append(
+        Paragraph(
+            f"MAPE : {metadata['mape']:.2f} %",
             styles["Normal"]
         )
     )
@@ -420,34 +500,64 @@ def generer_pdf(entree, prix, contributions=None):
 
         for _, ligne in contributions.head(5).iterrows():
 
+            contribution = float(ligne["Contribution"])
+
+            signe = "+" if contribution > 0 else ""
+
             lignes_shap.append([
                 str(ligne["Variable"]),
-                fmt_dt(ligne["Contribution"])
+                f"{signe}{fmt_dt(contribution)}"
             ])
 
-        elements.append(
-            Table(
-                lignes_shap,
-                colWidths=[280, 190],
-                style=TableStyle([
-                    ("BACKGROUND", (0, 0), (-1, 0),
-                     colors.HexColor(BLEU_MARINE)),
-                    ("TEXTCOLOR", (0, 0), (-1, 0),
-                     colors.white),
-                    ("GRID", (0, 0), (-1, -1),
-                     0.4, colors.lightgrey)
-                ])
-            )
+        tableau_shap = Table(
+            lignes_shap,
+            colWidths=[280, 190],
+            repeatRows=1
         )
+
+        tableau_shap.setStyle(TableStyle([
+
+            ("BACKGROUND", (0, 0), (-1, 0),
+             colors.HexColor(BLEU_MARINE)),
+
+            ("TEXTCOLOR", (0, 0), (-1, 0),
+             colors.white),
+
+            ("ROWBACKGROUNDS", (0, 1), (-1, -1),
+             [
+                 colors.white,
+                 colors.HexColor(BLEU_CLAIR)
+             ]),
+
+            ("GRID", (0, 0), (-1, -1),
+             0.4, colors.lightgrey),
+
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+
+            ("TOPPADDING", (0, 0), (-1, -1), 7)
+
+        ]))
+
+        elements.append(tableau_shap)
 
     elements.append(Spacer(1, 20))
 
     elements.append(
         Paragraph(
             "Cette estimation est indicative et repose "
-            "sur les prix affichés dans les annonces. "
-            "Elle ne constitue pas une expertise automobile.",
+            "sur les prix affichés dans les annonces automobiles. "
+            "Elle ne constitue pas une expertise automobile "
+            "ni une garantie de prix de transaction.",
             styles["Normal"]
+        )
+    )
+
+    elements.append(Spacer(1, 15))
+
+    elements.append(
+        Paragraph(
+            "AutoPredict TN — Machine Learning & Explainable AI",
+            styles["Italic"]
         )
     )
 
@@ -464,30 +574,38 @@ def generer_pdf(entree, prix, contributions=None):
 
 def page_accueil():
 
-    st.title("🚘 AutoPredict TN V3")
+    st.title("🚘 AutoPredict TN")
 
     st.subheader(
         "Estimation intelligente des prix automobiles"
     )
 
     st.write(
-        "Une solution de Machine Learning dédiée "
-        "aux annonces automobiles du marché tunisien."
+        "AutoPredict TN est une solution de Machine Learning "
+        "permettant d'estimer les prix des véhicules et "
+        "d'explorer les tendances du marché automobile tunisien."
     )
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Véhicules", len(df))
+    c1.metric(
+        "Véhicules analysés",
+        len(df)
+    )
 
-    c2.metric("Catégories de marques", df["marque"].nunique())
+    c2.metric(
+        "Marques automobiles",
+        df["marque"].nunique()
+    )
 
-    c3.metric("Coefficient R²", f"{metadata['r2']:.3f}")
+    c3.metric(
+        "Coefficient R²",
+        f"{metadata['r2']:.3f}"
+    )
 
-    c4.metric("MAE", fmt_dt(metadata["mae"]))
-
-    st.success(
-        "Version V3 : localisation corrigée et "
-        "modèle XGBoost optimisé."
+    c4.metric(
+        "Erreur moyenne MAE",
+        fmt_dt(metadata["mae"])
     )
 
     st.divider()
@@ -504,13 +622,21 @@ def page_accueil():
             nbins=40,
             color_discrete_sequence=[BLEU],
             template="plotly_white",
-            labels={"prix": "Prix (DT)"}
+            labels={
+                "prix": "Prix (DT)"
+            }
         )
 
         fig.add_vline(
             x=df["prix"].median(),
             line_dash="dash",
+            line_color=ORANGE,
             annotation_text="Médiane"
+        )
+
+        fig.update_layout(
+            yaxis_title="Nombre de véhicules",
+            bargap=0.05
         )
 
         st.plotly_chart(
@@ -528,7 +654,9 @@ def page_accueil():
             .reset_index()
         )
 
-        repartition.columns = ["Gamme", "Nombre"]
+        repartition.columns = [
+            "Gamme", "Nombre"
+        ]
 
         fig = px.pie(
             repartition,
@@ -536,8 +664,17 @@ def page_accueil():
             values="Nombre",
             hole=0.45,
             color_discrete_sequence=[
-                BLEU, "#72B7B2", ORANGE, BLEU_MARINE
-            ]
+                BLEU,
+                "#72B7B2",
+                ORANGE,
+                BLEU_MARINE
+            ],
+            template="plotly_white"
+        )
+
+        fig.update_traces(
+            textposition="inside",
+            textinfo="percent"
         )
 
         st.plotly_chart(
@@ -545,9 +682,42 @@ def page_accueil():
             use_container_width=True
         )
 
+    st.divider()
+
+    st.subheader("Découvrez les fonctionnalités")
+
+    c1, c2, c3 = st.columns(3)
+
+    with c1:
+
+        st.markdown("### 🎯 Estimation du prix")
+
+        st.write(
+            "Obtenez une estimation personnalisée "
+            "à partir des caractéristiques du véhicule."
+        )
+
+    with c2:
+
+        st.markdown("### 📊 Analyse du marché")
+
+        st.write(
+            "Explorez les prix, les marques, les gammes "
+            "et les tendances géographiques."
+        )
+
+    with c3:
+
+        st.markdown("### 🧠 Intelligence artificielle")
+
+        st.write(
+            "Comprenez les facteurs qui influencent "
+            "les prédictions grâce aux méthodes SHAP."
+        )
+
     st.info(
-        "AutoPredict TN fournit des estimations "
-        "indicatives et non des prix de transaction garantis."
+        "Les estimations sont indicatives et ne constituent "
+        "pas des prix de transaction garantis."
     )
 
 
@@ -557,15 +727,18 @@ def page_accueil():
 
 def page_prediction():
 
-    st.title("Estimation du prix automobile")
+    st.title("🎯 Estimation du prix automobile")
 
     st.caption(
-        "Renseignez les caractéristiques du véhicule."
+        "Renseignez les caractéristiques de votre véhicule "
+        "pour obtenir une estimation personnalisée."
     )
 
     c1, c2, c3 = st.columns(3)
 
     with c1:
+
+        st.markdown("#### Informations générales")
 
         marque = st.selectbox(
             "Marque",
@@ -573,7 +746,10 @@ def page_prediction():
         )
 
         modeles_disponibles = sorted(
-            df.loc[df["marque"] == marque, "modele"]
+            df.loc[
+                df["marque"].astype(str) == marque,
+                "modele"
+            ]
             .dropna()
             .astype(str)
             .unique()
@@ -603,6 +779,8 @@ def page_prediction():
 
     with c2:
 
+        st.markdown("#### Caractéristiques techniques")
+
         carburant = st.selectbox(
             "Carburant",
             options_categorie("carburant")
@@ -628,6 +806,8 @@ def page_prediction():
 
     with c3:
 
+        st.markdown("#### Informations complémentaires")
+
         couleur = st.selectbox(
             "Couleur",
             options_categorie("couleur")
@@ -648,7 +828,7 @@ def page_prediction():
             options_categorie("carrosserie")
         )
 
-    # Feature Engineering automatique
+    # Calcul automatique des variables derivees
 
     age = ANNEE_REFERENCE - annee
 
@@ -658,18 +838,22 @@ def page_prediction():
 
     c1, c2 = st.columns(2)
 
-    c1.metric("Âge calculé", f"{age} ans")
+    c1.metric(
+        "Âge du véhicule",
+        f"{age} ans"
+    )
 
     c2.metric(
-        "Kilométrage annuel calculé",
-        f"{km_par_an:,.0f} km/an"
+        "Kilométrage annuel",
+        f"{km_par_an:,.0f} km/an".replace(",", " ")
     )
 
     st.caption(
-        f"Année de référence du modèle : {ANNEE_REFERENCE}."
+        f"Année de référence du modèle : {ANNEE_REFERENCE}"
     )
 
     entree = {
+
         "marque": marque,
         "modele": modele,
         "age_voiture": age,
@@ -683,6 +867,7 @@ def page_prediction():
         "localisation": localisation,
         "etat": etat,
         "carrosserie": carrosserie
+
     }
 
     if st.button(
@@ -693,22 +878,27 @@ def page_prediction():
 
         try:
 
-            prix = predire(entree)
+            with st.spinner("Calcul de votre estimation..."):
 
-            st.session_state["prediction_v3"] = {
-                "entree": entree.copy(),
-                "prix": prix
-            }
+                prix = predire(entree)
+
+                st.session_state["prediction"] = {
+
+                    "entree": entree.copy(),
+                    "prix": prix
+
+                }
 
         except Exception as e:
 
-            st.session_state.pop("prediction_v3", None)
+            st.session_state.pop("prediction", None)
 
             st.error(f"Erreur de prédiction : {e}")
 
-    resultat = st.session_state.get("prediction_v3")
+    resultat = st.session_state.get("prediction")
 
     if resultat is None:
+
         return
 
     if resultat["entree"] != entree:
@@ -725,38 +915,45 @@ def page_prediction():
     st.markdown(
         f"""
         <div class="resultat-prix">
-            <p>Prix estimé par XGBoost V3</p>
-            <h1 style="color:white !important;">
-                {fmt_dt(prix)}
-            </h1>
+
+            <p>Prix estimé de votre véhicule</p>
+
+            <h1>{fmt_dt(prix)}</h1>
+
             <p>Gamme {identifier_gamme(prix)}</p>
+
         </div>
         """,
         unsafe_allow_html=True
     )
 
     st.caption(
-        f"MAE mesurée sur le test : "
+        f"Erreur absolue moyenne mesurée sur le test : "
         f"{fmt_dt(metadata['mae'])}. "
         "Cette erreur moyenne ne constitue pas "
-        "un intervalle de prédiction."
+        "un intervalle de prédiction individuel."
     )
 
+    # ------------------------------------------------------
     # Comparaison avec les annonces similaires
+    # ------------------------------------------------------
 
     similaires = df[
-        (df["marque"] == marque)
-        & (df["modele"] == modele)
+        (df["marque"].astype(str) == marque)
+        &
+        (df["modele"].astype(str) == modele)
     ]
 
-    if len(similaires) > 0:
+    if not similaires.empty:
 
-        st.subheader("Comparaison avec les annonces disponibles")
+        st.subheader(
+            "📊 Comparaison avec les annonces similaires"
+        )
 
         c1, c2, c3 = st.columns(3)
 
         c1.metric(
-            "Annonces similaires",
+            "Annonces disponibles",
             len(similaires)
         )
 
@@ -766,38 +963,80 @@ def page_prediction():
         )
 
         c3.metric(
-            "Prix estimé",
+            "Votre estimation",
             fmt_dt(prix)
         )
 
         st.caption(
-            "Comparaison descriptive pour la même "
-            "marque et le même modèle, toutes années confondues."
+            "Comparaison descriptive des annonces de même "
+            "marque et modèle, toutes années confondues."
         )
 
-    # Intelligence artificielle explicable
+        fig = px.box(
+            similaires,
+            y="prix",
+            points="all",
+            color_discrete_sequence=[BLEU],
+            template="plotly_white",
+            labels={
+                "prix": "Prix observés (DT)"
+            },
+            title="Positionnement de votre estimation"
+        )
+
+        fig.add_hline(
+            y=prix,
+            line_dash="dash",
+            line_color=ORANGE,
+            annotation_text="Votre estimation"
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
+    # ------------------------------------------------------
+    # Explication individuelle SHAP
+    # ------------------------------------------------------
 
     st.divider()
 
-    st.subheader("Pourquoi ce prix ? — Explainable AI")
+    st.subheader("🧠 Pourquoi ce prix ?")
+
+    st.write(
+        "L'intelligence artificielle explicable permet "
+        "d'identifier les facteurs ayant contribué "
+        "à l'estimation de votre véhicule."
+    )
 
     contributions = None
 
     try:
 
-        valeurs_shap, noms = expliquer_prediction(entree)
+        valeurs_shap, noms = expliquer_prediction(
+            entree
+        )
 
         reconstruction = float(
-            np.asarray(valeurs_shap.base_values).reshape(-1)[0]
+
+            np.asarray(
+                valeurs_shap.base_values
+            ).reshape(-1)[0]
+
             + valeurs_shap.values[0].sum()
+
         )
 
         if not np.isclose(
-            reconstruction, prix, rtol=1e-4, atol=1
+            reconstruction,
+            prix,
+            rtol=1e-4,
+            atol=1
         ):
 
             raise ValueError(
-                "Les contributions SHAP ne correspondent "
+                "Les contributions ne correspondent "
                 "pas à la prédiction."
             )
 
@@ -810,6 +1049,8 @@ def page_prediction():
         fig = plt.gcf()
 
         fig.set_size_inches(12, 7)
+
+        plt.tight_layout()
 
         st.pyplot(fig)
 
@@ -832,48 +1073,127 @@ def page_prediction():
             ascending=False
         )
 
+        st.markdown(
+            "#### Principaux facteurs de l'estimation"
+        )
+
+        top_contributions = (
+            contributions.head(10).copy()
+        )
+
+        top_contributions["Influence"] = np.where(
+
+            top_contributions["Contribution"] >= 0,
+
+            "Augmentation du prix",
+
+            "Diminution du prix"
+
+        )
+
+        top_contributions = (
+            top_contributions
+            .sort_values("Contribution")
+        )
+
+        fig = px.bar(
+
+            top_contributions,
+
+            x="Contribution",
+
+            y="Variable",
+
+            color="Influence",
+
+            orientation="h",
+
+            color_discrete_map={
+
+                "Augmentation du prix": "#269568",
+
+                "Diminution du prix": "#D9534F"
+
+            },
+
+            template="plotly_white",
+
+            labels={
+
+                "Contribution": "Contribution au prix (DT)",
+
+                "Variable": "Caractéristique"
+
+            }
+
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
         st.dataframe(
+
             contributions[
                 ["Variable", "Contribution"]
             ].head(10).round(2),
-            use_container_width=True
+
+            use_container_width=True,
+
+            hide_index=True
+
         )
 
         st.caption(
             "Les contributions positives augmentent "
-            "la prédiction, les contributions négatives "
-            "la diminuent. Les variables sont représentées "
-            "après prétraitement."
+            "le prix estimé, tandis que les contributions "
+            "négatives le diminuent. Ces contributions "
+            "expliquent le comportement du modèle "
+            "et ne représentent pas des effets causaux."
         )
 
     except Exception as e:
 
-        st.warning(f"Explication SHAP indisponible : {e}")
+        st.warning(
+            f"Explication SHAP indisponible : {e}"
+        )
 
+    # ------------------------------------------------------
     # Exportation PDF
+    # ------------------------------------------------------
 
     st.divider()
 
-    st.subheader("Exporter votre estimation")
+    st.subheader("📄 Exporter votre estimation")
 
-    rapport_pdf = generer_pdf(
-        entree,
-        prix,
-        contributions
-    )
+    try:
 
-    st.download_button(
+        rapport_pdf = generer_pdf(
+            entree,
+            prix,
+            contributions
+        )
 
-        label="Télécharger le rapport PDF",
+        st.download_button(
 
-        data=rapport_pdf,
+            label="Télécharger le rapport PDF",
 
-        file_name="AutoPredict_TN_Estimation.pdf",
+            data=rapport_pdf,
 
-        mime="application/pdf",
+            file_name="AutoPredict_TN_Estimation.pdf",
 
-        use_container_width=True
-    )
+            mime="application/pdf",
+
+            use_container_width=True
+
+        )
+
+    except Exception as e:
+
+        st.warning(
+            f"Impossible de générer le rapport PDF : {e}"
+        )
 
 
 # ==========================================================
@@ -882,7 +1202,14 @@ def page_prediction():
 
 def page_analyse():
 
-    st.title("Analyse du marché automobile")
+    st.title("📊 Analyse du marché automobile")
+
+    st.write(
+        "Explorez les caractéristiques, les prix "
+        "et les tendances des annonces automobiles."
+    )
+
+    st.subheader("Filtres")
 
     c1, c2, c3 = st.columns(3)
 
@@ -912,16 +1239,48 @@ def page_analyse():
             options_categorie("localisation")
         )
 
+    minimum = int(df["prix"].min())
+
+    maximum = int(df["prix"].max())
+
+    if minimum < maximum:
+
+        intervalle_prix = st.slider(
+
+            "Intervalle de prix (DT)",
+
+            min_value=minimum,
+
+            max_value=maximum,
+
+            value=(minimum, maximum)
+
+        )
+
+    else:
+
+        intervalle_prix = (minimum, maximum)
+
     data = df.copy()
 
     if marques:
+
         data = data[data["marque"].isin(marques)]
 
     if gammes:
+
         data = data[data["gamme"].isin(gammes)]
 
     if regions:
+
         data = data[data["localisation"].isin(regions)]
+
+    data = data[
+        data["prix"].between(
+            intervalle_prix[0],
+            intervalle_prix[1]
+        )
+    ]
 
     if data.empty:
 
@@ -931,9 +1290,12 @@ def page_analyse():
 
         return
 
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Véhicules", len(data))
+    c1.metric(
+        "Véhicules",
+        len(data)
+    )
 
     c2.metric(
         "Prix moyen",
@@ -945,28 +1307,61 @@ def page_analyse():
         fmt_dt(data["prix"].median())
     )
 
+    c4.metric(
+        "Prix maximum",
+        fmt_dt(data["prix"].max())
+    )
+
+    st.divider()
+
     onglets = st.tabs([
+
         "Prix par marque",
+
         "Localisation",
+
+        "Caractéristiques",
+
         "Corrélations",
+
         "Données"
+
     ])
+
+    # ------------------------------------------------------
+    # Prix par marque
+    # ------------------------------------------------------
 
     with onglets[0]:
 
         fig = px.box(
+
             data,
+
             x="marque",
+
             y="prix",
+
             color="marque",
+
             template="plotly_white",
+
             labels={
+
                 "marque": "Marque",
+
                 "prix": "Prix (DT)"
-            }
+
+            },
+
+            title="Distribution des prix par marque"
+
         )
 
-        fig.update_layout(showlegend=False)
+        fig.update_layout(
+            showlegend=False,
+            xaxis_tickangle=-45
+        )
 
         st.plotly_chart(
             fig,
@@ -974,45 +1369,91 @@ def page_analyse():
         )
 
         medianes = (
+
             data.groupby("marque")["prix"]
+
             .median()
+
             .sort_values(ascending=False)
+
             .reset_index()
+
         )
 
         fig = px.bar(
+
             medianes,
+
             x="marque",
+
             y="prix",
+
             template="plotly_white",
+
             color_discrete_sequence=[BLEU],
-            title="Prix médian par marque"
+
+            title="Prix médian par marque",
+
+            labels={
+
+                "marque": "Marque",
+
+                "prix": "Prix médian (DT)"
+
+            }
+
+        )
+
+        fig.update_layout(
+            xaxis_tickangle=-45
         )
 
         st.plotly_chart(
             fig,
             use_container_width=True
         )
+
+    # ------------------------------------------------------
+    # Localisation geographique
+    # ------------------------------------------------------
 
     with onglets[1]:
 
         repartition = (
+
             data["localisation"]
+
             .value_counts()
+
             .reset_index()
+
         )
 
         repartition.columns = [
-            "Localisation", "Nombre"
+
+            "Localisation",
+            "Nombre"
+
         ]
 
         fig = px.bar(
+
             repartition,
+
             x="Localisation",
+
             y="Nombre",
+
             color_discrete_sequence=[BLEU],
+
             template="plotly_white",
+
             title="Répartition géographique des annonces"
+
+        )
+
+        fig.update_layout(
+            xaxis_tickangle=-45
         )
 
         st.plotly_chart(
@@ -1020,25 +1461,234 @@ def page_analyse():
             use_container_width=True
         )
 
+        prix_regions = (
+
+            data.groupby("localisation")["prix"]
+
+            .median()
+
+            .sort_values(ascending=False)
+
+            .reset_index()
+
+        )
+
+        fig = px.bar(
+
+            prix_regions,
+
+            x="localisation",
+
+            y="prix",
+
+            color_discrete_sequence=[ORANGE],
+
+            template="plotly_white",
+
+            title="Prix médian par localisation",
+
+            labels={
+
+                "localisation": "Localisation",
+
+                "prix": "Prix médian (DT)"
+
+            }
+
+        )
+
+        fig.update_layout(
+            xaxis_tickangle=-45
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
+        st.caption(
+            "Les différences de prix entre localisations "
+            "peuvent également refléter les caractéristiques "
+            "des véhicules disponibles dans chaque région."
+        )
+
+    # ------------------------------------------------------
+    # Caracteristiques automobiles
+    # ------------------------------------------------------
+
     with onglets[2]:
 
+        variable = st.selectbox(
+
+            "Caractéristique à analyser",
+
+            [
+
+                "carburant",
+
+                "transmission",
+
+                "carrosserie",
+
+                "etat",
+
+                "couleur"
+
+            ],
+
+            format_func=lambda x: {
+
+                "carburant": "Carburant",
+
+                "transmission": "Transmission",
+
+                "carrosserie": "Carrosserie",
+
+                "etat": "État",
+
+                "couleur": "Couleur"
+
+            }.get(x, x)
+
+        )
+
+        fig = px.box(
+
+            data,
+
+            x=variable,
+
+            y="prix",
+
+            color=variable,
+
+            template="plotly_white",
+
+            title="Distribution des prix par caractéristique",
+
+            labels={
+
+                "prix": "Prix (DT)"
+
+            }
+
+        )
+
+        fig.update_layout(
+            showlegend=False
+        )
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
+        )
+
+        c1, c2 = st.columns(2)
+
+        with c1:
+
+            fig = px.scatter(
+
+                data,
+
+                x="age_voiture",
+
+                y="prix",
+
+                color="gamme",
+
+                template="plotly_white",
+
+                title="Relation entre âge et prix",
+
+                labels={
+
+                    "age_voiture": "Âge (ans)",
+
+                    "prix": "Prix (DT)",
+
+                    "gamme": "Gamme"
+
+                }
+
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+        with c2:
+
+            fig = px.scatter(
+
+                data,
+
+                x="kilometrage",
+
+                y="prix",
+
+                color="gamme",
+
+                template="plotly_white",
+
+                title="Relation entre kilométrage et prix",
+
+                labels={
+
+                    "kilometrage": "Kilométrage (km)",
+
+                    "prix": "Prix (DT)",
+
+                    "gamme": "Gamme"
+
+                }
+
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+    # ------------------------------------------------------
+    # Matrice de correlation
+    # ------------------------------------------------------
+
+    with onglets[3]:
+
         colonnes_num = [
+
             "prix",
+
             "age_voiture",
+
             "kilometrage",
+
             "km_par_an",
+
             "puissance_fiscale"
+
         ]
 
         correlation = data[colonnes_num].corr()
 
         fig = px.imshow(
+
             correlation,
+
             text_auto=".2f",
+
             color_continuous_scale="RdBu_r",
+
             zmin=-1,
+
             zmax=1,
-            aspect="auto"
+
+            aspect="auto",
+
+            title="Matrice de corrélation"
+
         )
 
         st.plotly_chart(
@@ -1046,11 +1696,29 @@ def page_analyse():
             use_container_width=True
         )
 
-    with onglets[3]:
+        st.caption(
+            "Les coefficients de corrélation mesurent "
+            "les associations linéaires entre variables."
+        )
+
+    # ------------------------------------------------------
+    # Consultation et exportation des donnees
+    # ------------------------------------------------------
+
+    with onglets[4]:
+
+        st.subheader(
+            "Annonces correspondant aux filtres"
+        )
 
         st.dataframe(
+
             data,
-            use_container_width=True
+
+            use_container_width=True,
+
+            hide_index=True
+
         )
 
         st.download_button(
@@ -1061,29 +1729,47 @@ def page_analyse():
                 index=False
             ).encode("utf-8-sig"),
 
-            file_name="AutoPredict_Donnees_V3.csv",
+            file_name="AutoPredict_TN_Donnees.csv",
 
             mime="text/csv"
+
         )
 
 
 # ==========================================================
-# 10. PAGE PERFORMANCES
+# 10. PAGE PERFORMANCES ET IA
 # ==========================================================
 
 def page_performances():
 
-    st.title("Performances et intelligence artificielle")
+    st.title(
+        "🧠 Performances et intelligence artificielle"
+    )
 
-    st.subheader(NOM_MODELE)
+    st.subheader("Modèle prédictif : XGBoost optimisé")
+
+    st.write(
+        "Évaluation des performances prédictives et "
+        "interprétation des principaux facteurs "
+        "influençant le prix automobile."
+    )
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("R²", f"{metadata['r2']:.3f}")
+    c1.metric(
+        "Coefficient R²",
+        f"{metadata['r2']:.3f}"
+    )
 
-    c2.metric("MAE", fmt_dt(metadata["mae"]))
+    c2.metric(
+        "MAE",
+        fmt_dt(metadata["mae"])
+    )
 
-    c3.metric("RMSE", fmt_dt(metadata["rmse"]))
+    c3.metric(
+        "RMSE",
+        fmt_dt(metadata["rmse"])
+    )
 
     c4.metric(
         "MAPE",
@@ -1092,14 +1778,49 @@ def page_performances():
 
     st.divider()
 
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric(
+
+        "Ensemble d'entraînement",
+
+        metadata.get("nombre_train", 507)
+
+    )
+
+    c2.metric(
+
+        "Ensemble de test",
+
+        metadata.get("nombre_test", 127)
+
+    )
+
+    c3.metric(
+
+        "Variables explicatives",
+
+        len(FEATURES)
+
+    )
+
+    st.divider()
+
     onglets = st.tabs([
-        "Comparaison des modèles",
+
+        "Comparaison des performances",
+
         "Performances par gamme",
-        "Explainable AI",
-        "Audit scientifique"
+
+        "Analyse des erreurs",
+
+        "Explainable AI"
+
     ])
 
-    # Comparaison des modeles
+    # ------------------------------------------------------
+    # Comparaison finale des performances
+    # ------------------------------------------------------
 
     with onglets[0]:
 
@@ -1109,45 +1830,197 @@ def page_performances():
 
         if not performances.empty:
 
+            performances = performances[
+
+                performances["Modele"].isin([
+
+                    "Baseline",
+
+                    "XGBoost V3 optimise"
+
+                ])
+
+            ].copy()
+
+            performances["Modele"] = (
+
+                performances["Modele"].replace({
+
+                    "Baseline": "Modèle de référence",
+
+                    "XGBoost V3 optimise": "XGBoost optimisé"
+
+                })
+
+            )
+
+        if not performances.empty:
+
+            st.subheader(
+                "Comparaison avec le modèle de référence"
+            )
+
             st.dataframe(
+
                 performances.round(3),
-                use_container_width=True
+
+                use_container_width=True,
+
+                hide_index=True
+
             )
 
             metrique = st.selectbox(
-                "Métrique",
+
+                "Métrique à comparer",
+
                 ["MAE", "RMSE", "R2", "MAPE"]
+
             )
 
             fig = px.bar(
+
                 performances,
+
                 x="Modele",
+
                 y=metrique,
+
                 color="Modele",
+
                 text_auto=".2f",
-                template="plotly_white"
+
+                template="plotly_white",
+
+                color_discrete_map={
+
+                    "Modèle de référence": "#969696",
+
+                    "XGBoost optimisé": BLEU
+
+                }
+
             )
 
-            fig.update_layout(showlegend=False)
+            fig.update_layout(
+                showlegend=False
+            )
+
+            fig.update_traces(
+                textposition="outside"
+            )
 
             st.plotly_chart(
                 fig,
                 use_container_width=True
             )
 
-        chemin = (
-            FIGURES_DIR
-            / "v3_final_prix_reels_predits.png"
-        )
-
-        if chemin.exists():
-
-            st.image(
-                str(chemin),
-                caption="Prix observés et prix prédits"
+            amelioration = metadata.get(
+                "amelioration_mae_baseline"
             )
 
+            if amelioration is not None:
+
+                st.success(
+
+                    f"Réduction de la MAE de "
+                    f"{amelioration:.2f} % "
+                    "par rapport au modèle de référence."
+
+                )
+
+        # Visualisation interactive prix observes / predits
+
+        predictions = charger_tableau(
+            "predictions_test_v3.csv"
+        )
+
+        if not predictions.empty:
+
+            st.subheader(
+                "Prix observés et prix prédits"
+            )
+
+            fig = px.scatter(
+
+                predictions,
+
+                x="prix_reel",
+
+                y="prix_predit",
+
+                color="gamme",
+
+                template="plotly_white",
+
+                labels={
+
+                    "prix_reel": "Prix observé (DT)",
+
+                    "prix_predit": "Prix prédit (DT)",
+
+                    "gamme": "Gamme"
+
+                }
+
+            )
+
+            minimum = min(
+
+                predictions["prix_reel"].min(),
+
+                predictions["prix_predit"].min()
+
+            )
+
+            maximum = max(
+
+                predictions["prix_reel"].max(),
+
+                predictions["prix_predit"].max()
+
+            )
+
+            fig.add_shape(
+
+                type="line",
+
+                x0=minimum,
+
+                y0=minimum,
+
+                x1=maximum,
+
+                y1=maximum,
+
+                line=dict(
+
+                    color="red",
+
+                    dash="dash"
+
+                )
+
+            )
+
+            fig.update_layout(
+                height=550
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+            st.caption(
+                "La diagonale représente une prédiction "
+                "parfaite. Plus un point est proche de "
+                "cette diagonale, plus l'estimation est précise."
+            )
+
+    # ------------------------------------------------------
     # Performances par gamme
+    # ------------------------------------------------------
 
     with onglets[1]:
 
@@ -1157,40 +2030,56 @@ def page_performances():
 
         if not gammes.empty:
 
-            st.dataframe(
-                gammes.round(2),
-                use_container_width=True
-            )
-
             colonne_gamme = gammes.columns[0]
 
+            st.dataframe(
+
+                gammes.round(2),
+
+                use_container_width=True,
+
+                hide_index=True
+
+            )
+
             fig = px.bar(
+
                 gammes,
+
                 x=colonne_gamme,
+
                 y=[
+
                     "Prix_reel_moyen",
+
                     "Prix_predit_moyen"
+
                 ],
+
                 barmode="group",
+
                 color_discrete_sequence=[
-                    BLEU, ORANGE
+
+                    BLEU,
+
+                    ORANGE
+
                 ],
-                template="plotly_white"
-            )
 
-            st.plotly_chart(
-                fig,
-                use_container_width=True
-            )
-
-            fig = px.bar(
-                gammes,
-                x=colonne_gamme,
-                y="MAE",
-                text_auto=".0f",
-                color_discrete_sequence=[BLEU],
                 template="plotly_white",
-                title="MAE par gamme automobile"
+
+                title="Prix moyens observés et prédits",
+
+                labels={
+
+                    colonne_gamme: "Gamme",
+
+                    "value": "Prix moyen (DT)",
+
+                    "variable": "Type de prix"
+
+                }
+
             )
 
             st.plotly_chart(
@@ -1198,17 +2087,177 @@ def page_performances():
                 use_container_width=True
             )
 
-        st.warning(
-            "Le segment luxe contient seulement trois "
-            "observations de test. Ses résultats doivent "
-            "être interprétés avec prudence."
+            c1, c2 = st.columns(2)
+
+            with c1:
+
+                fig = px.bar(
+
+                    gammes,
+
+                    x=colonne_gamme,
+
+                    y="MAE",
+
+                    text_auto=".0f",
+
+                    color_discrete_sequence=[BLEU],
+
+                    template="plotly_white",
+
+                    title="MAE par gamme automobile"
+
+                )
+
+                st.plotly_chart(
+                    fig,
+                    use_container_width=True
+                )
+
+            with c2:
+
+                fig = px.bar(
+
+                    gammes,
+
+                    x=colonne_gamme,
+
+                    y="MAPE",
+
+                    text_auto=".2f",
+
+                    color_discrete_sequence=[ORANGE],
+
+                    template="plotly_white",
+
+                    title="MAPE par gamme automobile"
+
+                )
+
+                st.plotly_chart(
+                    fig,
+                    use_container_width=True
+                )
+
+        st.caption(
+            "Les performances des gammes comportant "
+            "peu d'observations doivent être interprétées "
+            "avec prudence."
         )
 
-    # Explainable AI
+    # ------------------------------------------------------
+    # Analyse des erreurs
+    # ------------------------------------------------------
 
     with onglets[2]:
 
+        predictions = charger_tableau(
+            "predictions_test_v3.csv"
+        )
+
+        if not predictions.empty:
+
+            st.subheader(
+                "Distribution des erreurs de prédiction"
+            )
+
+            fig = px.histogram(
+
+                predictions,
+
+                x="residu",
+
+                nbins=30,
+
+                color_discrete_sequence=[BLEU],
+
+                template="plotly_white",
+
+                labels={
+
+                    "residu": "Résidu (DT)"
+
+                }
+
+            )
+
+            fig.add_vline(
+
+                x=0,
+
+                line_dash="dash",
+
+                line_color="red"
+
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+            st.subheader(
+                "Analyse des résidus"
+            )
+
+            fig = px.scatter(
+
+                predictions,
+
+                x="prix_predit",
+
+                y="residu",
+
+                color="gamme",
+
+                template="plotly_white",
+
+                labels={
+
+                    "prix_predit": "Prix prédit (DT)",
+
+                    "residu": "Résidu (DT)",
+
+                    "gamme": "Gamme"
+
+                }
+
+            )
+
+            fig.add_hline(
+
+                y=0,
+
+                line_dash="dash",
+
+                line_color="red"
+
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+            st.caption(
+                "Un résidu positif correspond à une "
+                "sous-estimation. Un résidu négatif "
+                "correspond à une surestimation."
+            )
+
+    # ------------------------------------------------------
+    # Explainable AI
+    # ------------------------------------------------------
+
+    with onglets[3]:
+
         st.subheader("Permutation Importance")
+
+        st.write(
+            "Cette méthode mesure l'augmentation de "
+            "l'erreur prédictive lorsque les valeurs "
+            "d'une variable sont mélangées."
+        )
 
         importance = charger_tableau(
             "importance_variables_v3.csv"
@@ -1217,22 +2266,37 @@ def page_performances():
         if not importance.empty:
 
             importance = importance.sort_values(
+
                 "Importance",
+
                 ascending=True
+
             )
 
             fig = px.bar(
+
                 importance,
+
                 x="Importance",
+
                 y="Variable",
+
                 orientation="h",
+
                 error_x="Ecart_type",
+
                 color_discrete_sequence=[BLEU],
+
                 template="plotly_white"
+
             )
 
             fig.update_xaxes(
                 title="Augmentation de la MAE (DT)"
+            )
+
+            fig.update_layout(
+                height=550
             )
 
             st.plotly_chart(
@@ -1240,7 +2304,15 @@ def page_performances():
                 use_container_width=True
             )
 
+        st.divider()
+
         st.subheader("Importance globale SHAP")
+
+        st.write(
+            "Les valeurs SHAP permettent de mesurer "
+            "la contribution des caractéristiques "
+            "aux prédictions du modèle."
+        )
 
         importance_shap = charger_tableau(
             "shap_importance_v3.csv"
@@ -1249,18 +2321,40 @@ def page_performances():
         if not importance_shap.empty:
 
             importance_shap = (
+
                 importance_shap
+
                 .nlargest(15, "Importance_SHAP")
+
                 .sort_values("Importance_SHAP")
+
             )
 
             fig = px.bar(
+
                 importance_shap,
+
                 x="Importance_SHAP",
+
                 y="Variable",
+
                 orientation="h",
-                color_discrete_sequence=["#FF0051"],
-                template="plotly_white"
+
+                color_discrete_sequence=[BLEU_MARINE],
+
+                template="plotly_white",
+
+                labels={
+
+                    "Importance_SHAP":
+                        "Contribution absolue moyenne (DT)"
+
+                }
+
+            )
+
+            fig.update_layout(
+                height=550
             )
 
             st.plotly_chart(
@@ -1268,67 +2362,90 @@ def page_performances():
                 use_container_width=True
             )
 
-        chemin = FIGURES_DIR / "v3_final_shap_beeswarm.png"
+        st.divider()
 
-        if chemin.exists():
+        st.subheader(
+            "Influence des caractéristiques sur le prix"
+        )
 
-            st.image(
-                str(chemin),
-                caption="Direction des contributions SHAP"
+        # Recalcul du Beeswarm pour afficher un titre neutre
+
+        try:
+
+            predictions = charger_tableau(
+                "predictions_test_v3.csv"
             )
 
-    # Audit scientifique
+            if (
+                not predictions.empty
+                and set(FEATURES).issubset(predictions.columns)
+            ):
 
-    with onglets[3]:
+                preprocessing, explainer, noms = (
+                    charger_explainer()
+                )
 
-        st.subheader("Correction de la localisation")
+                X_shap = preprocessing.transform(
+                    predictions[FEATURES]
+                )
 
-        c1, c2, c3 = st.columns(3)
+                if hasattr(X_shap, "toarray"):
 
-        c1.metric("Anomalies V2", 70)
+                    X_shap = X_shap.toarray()
 
-        c2.metric(
-            "Catégories voitures restantes",
-            int(df["localisation"].eq("voitures").sum())
+                X_shap = np.asarray(
+                    X_shap,
+                    dtype=float
+                )
+
+                valeurs_shap = explainer(X_shap)
+
+                shap.plots.beeswarm(
+
+                    valeurs_shap,
+
+                    max_display=15,
+
+                    show=False
+
+                )
+
+                fig = plt.gcf()
+
+                fig.set_size_inches(12, 8)
+
+                plt.xlabel(
+                    "Impact sur le prix estimé (DT)"
+                )
+
+                plt.tight_layout()
+
+                st.pyplot(fig)
+
+                plt.close(fig)
+
+        except Exception:
+
+            st.info(
+                "La visualisation SHAP globale "
+                "est momentanément indisponible."
+            )
+
+        st.caption(
+            "Les méthodes d'explicabilité décrivent "
+            "le comportement du modèle prédictif. "
+            "Elles ne démontrent pas des relations causales."
         )
 
-        c3.metric("Observations conservées", len(df))
+    st.divider()
 
-        st.write(
-            "SHAP a permis de détecter une anomalie "
-            "dans l'extraction des localisations. "
-            "La catégorie artificielle « voitures » "
-            "a été corrigée à partir des URLs des annonces."
-        )
-
-        chemin = (
-            FIGURES_DIR
-            / "correction_localisation_v3.png"
-        )
-
-        if chemin.exists():
-            st.image(str(chemin))
-
-        chemin = (
-            FIGURES_DIR
-            / "v3_final_comparaison_performances.png"
-        )
-
-        if chemin.exists():
-            st.image(str(chemin))
-
-        st.info(
-            "Le modèle corrigé conserve la localisation "
-            "géographique et n'exploite plus la catégorie "
-            "artificielle précédemment détectée."
-        )
-
-        st.warning(
-            "L'ensemble de test a été consulté durant "
-            "l'amélioration du projet. Une validation "
-            "indépendante sur de nouvelles annonces "
-            "reste nécessaire."
-        )
+    st.caption(
+        "Les performances présentées sont mesurées "
+        "sur l'ensemble de test du projet. "
+        "Une validation indépendante sur de nouvelles "
+        "annonces reste nécessaire pour confirmer "
+        "la capacité de généralisation du modèle."
+    )
 
 
 # ==========================================================
@@ -1337,36 +2454,49 @@ def page_performances():
 
 PAGES = {
 
-    "Accueil": page_accueil,
+    "🏠 Accueil": page_accueil,
 
-    "Prédiction du prix": page_prediction,
+    "🎯 Prédiction du prix": page_prediction,
 
-    "Analyse du marché": page_analyse,
+    "📊 Analyse du marché": page_analyse,
 
-    "Performances et IA": page_performances
+    "🧠 Performances et IA": page_performances
 
 }
 
 st.sidebar.title("🚘 AutoPredict TN")
 
-st.sidebar.caption("Version 3.0")
+st.sidebar.caption(
+    "Estimation intelligente des prix automobiles"
+)
 
 st.sidebar.divider()
 
 page = st.sidebar.radio(
+
     "Navigation",
+
     list(PAGES.keys())
+
 )
 
 st.sidebar.divider()
 
-st.sidebar.success(
-    "Localisations corrigées"
+st.sidebar.markdown(
+    "### Technologies"
 )
 
-st.sidebar.caption(
-    "XGBoost • SHAP • Machine Learning"
-)
+st.sidebar.markdown("""
+
+- Python
+- XGBoost
+- Machine Learning
+- Explainable AI
+- Streamlit
+
+""")
+
+st.sidebar.divider()
 
 st.sidebar.caption(
     "Marché automobile tunisien"
@@ -1375,5 +2505,9 @@ st.sidebar.caption(
 st.sidebar.markdown(
     "**Réalisé par : Ala Bouzidi**"
 )
+
+# ==========================================================
+# 12. EXECUTION DE LA PAGE SELECTIONNEE
+# ==========================================================
 
 PAGES[page]()
