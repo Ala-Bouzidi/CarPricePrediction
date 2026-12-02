@@ -1,0 +1,207 @@
+Variable,Importance_SHAP
+age_voiture,13598.246
+puissance_fiscale,8162.7847
+transmission_manuelle,7821.5522
+marque_mercedes-benz,5156.014
+carburant_essence,3999.344
+marque_porsche,3550.635
+kilometrage,3463.0127
+carrosserie_4 x 4,2009.1239
+transmission_automatique,1957.6196
+modele_x5,1933.4645
+km_par_an,1124.3145
+modele_classe gle,1110.1571
+etat_nouveau,995.0731
+carburant_diesel,882.5086
+marque_toyota,787.9123
+carburant_hybride essence,768.2182
+marque_volkswagen,735.5606
+marque_bmw,638.77795
+cylindree_2.0,609.4635
+couleur_blanc,536.9448
+carburant_hybride,423.2166
+cylindree_1.6,415.99298
+modele_classe glc,413.81064
+carburant_inconnu,407.56073
+couleur_noir,398.28946
+marque_peugeot,372.14813
+carrosserie_pick up,359.75317
+marque_chery,343.45703
+cylindree_3.0,340.5013
+etat_avec kilometrage,283.16718
+modele_infrequent_sklearn,240.26569
+marque_mini,238.06905
+marque_land rover,225.66965
+localisation_nabeul,207.43756
+localisation_sousse,203.66554
+carrosserie_compacte,169.03464
+modele_range rover sport,145.4315
+modele_cayenne,144.47615
+marque_geely,127.35469
+modele_land cruiser,124.07254
+modele_hilux,123.03325
+cylindree_1.7,121.76655
+carrosserie_berline,102.52662
+localisation_ariana,101.60429
+cylindree_1.5,98.06949
+modele_a3,97.532135
+couleur_bleu,97.19506
+couleur_infrequent_sklearn,96.85243
+marque_mazda,89.71176
+modele_classe gla,88.11993
+localisation_mahdia,87.15309
+couleur_gris,87.14448
+marque_audi,81.28051
+couleur_vert,77.158844
+marque_infrequent_sklearn,71.117584
+cylindree_infrequent_sklearn,69.893364
+modele_classe cla,69.69903
+localisation_gabs,65.283264
+cylindree_1.9,59.24465
+modele_passat,58.17007
+marque_citroen,57.657345
+localisation_sfax,54.72202
+cylindree_inconnu,52.88209
+marque_jeep,51.140602
+localisation_mdenine,50.746895
+modele_i20,48.20954
+localisation_tunis,47.081932
+carrosserie_utilitaire,46.36419
+modele_serie 3,44.399845
+marque_fiat,43.45254
+modele_berlingo,42.10758
+transmission_inconnu,41.676235
+localisation_ben-arous,41.39577
+marque_suzuki,41.342403
+modele_250,41.090824
+marque_kia,40.19833
+cylindree_1.4,28.479132
+modele_inconnu,28.38492
+modele_c-hr,28.277699
+carrosserie_autres,27.196545
+marque_mahindra,25.234488
+modele_308,24.716923
+cylindree_1.2,24.303951
+carrosserie_monospace,24.155743
+modele_golf 7,22.521204
+cylindree_>4.0,21.484217
+modele_x1,21.446386
+marque_inconnu,21.184977
+marque_seat,18.77991
+cylindree_3.5,18.7632
+modele_polo,18.405008
+localisation_monastir,17.90016
+modele_sportage,17.099356
+carburant_hybride diesel,16.40862
+modele_fox,15.487127
+modele_classe a,15.287171
+cylindree_1.1,13.358993
+carrosserie_inconnu,10.719305
+cylindree_<1.0,10.358251
+marque_byd,10.294687
+cylindree_1.3,9.558089
+modele_countryman,9.302799
+marque_mg,8.970241
+modele_classe c,8.262443
+etat_inconnu,7.489319
+couleur_inconnu,6.8255687
+modele_palio,5.43091
+cylindree_2.2,4.882208
+modele_206,4.5402737
+modele_swift,4.48404
+marque_renault,4.415513
+modele_caddy,4.1774993
+marque_ford,3.7336292
+couleur_rouge,3.5876148
+modele_classe c coupe,3.491316
+modele_2008,3.2226694
+localisation_bizerte,3.1820633
+modele_c3,2.7398975
+modele_rav 4,2.4067338
+couleur_orange,2.3840632
+marque_opel,2.237174
+marque_skoda,2.219387
+modele_ibiza,2.036727
+couleur_argent,1.6407322
+marque_hyundai,1.5414176
+localisation_kasserine,0.9518031
+localisation_la-manouba,0.9458672
+marque_nissan,0.83323276
+modele_celerio,0.6765274
+modele_tiggo,0.26740322
+modele_bipper,0.0
+modele_106,0.0
+modele_208,0.0
+marque_dacia,0.0
+marque_chevrolet,0.0
+marque_autres,0.0
+marque_haval,0.0
+marque_ssangyong,0.0
+modele_206+,0.0
+modele_3008,0.0
+modele_c5,0.0
+modele_c4,0.0
+modele_focus,0.0
+modele_fiesta,0.0
+modele_fabia,0.0
+modele_f3,0.0
+modele_ecosport,0.0
+modele_e2000,0.0
+modele_creta,0.0
+modele_clio,0.0
+modele_classe e,0.0
+modele_autres,0.0
+modele_a4,0.0
+modele_a1,0.0
+modele_404,0.0
+modele_508,0.0
+modele_golf,0.0
+modele_focus c-max,0.0
+modele_kangoo,0.0
+modele_jumpy,0.0
+modele_jolion,0.0
+modele_i10,0.0
+modele_golf 6,0.0
+modele_megane,0.0
+modele_leon,0.0
+modele_linea,0.0
+modele_partner,0.0
+modele_mondeo,0.0
+modele_lt,0.0
+modele_picanto,0.0
+modele_qashqai,0.0
+modele_punto,0.0
+modele_range rover evoque,0.0
+modele_qq,0.0
+modele_yaris,0.0
+modele_zs,0.0
+modele_sandero,0.0
+modele_symbol,0.0
+modele_transit,0.0
+modele_tiguan,0.0
+modele_serie 1,0.0
+modele_rio,0.0
+modele_serie 3 gt,0.0
+modele_s-10,0.0
+modele_tucson,0.0
+modele_x6,0.0
+modele_h6,0.0
+modele_grand i10,0.0
+cylindree_2.5,0.0
+cylindree_2.8,0.0
+couleur_marron,0.0
+couleur_beige,0.0
+couleur_dore,0.0
+couleur_jaune,0.0
+couleur_autre,0.0
+cylindree_1.8,0.0
+localisation_gafsa,0.0
+localisation_kbili,0.0
+localisation_tataouine,0.0
+localisation_sidi-bouzid,0.0
+localisation_jendouba,0.0
+localisation_zaghouan,0.0
+etat_rs,0.0
+etat_non dedouanne,0.0
+localisation_infrequent_sklearn,0.0
+carrosserie_cabriolet,0.0

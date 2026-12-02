@@ -1,0 +1,128 @@
+marque,modele,age_voiture,kilometrage,km_par_an,carburant,transmission,puissance_fiscale,cylindree,couleur,localisation,etat,carrosserie,prix_reel,prix_predit,residu,erreur_absolue,erreur_pourcentage,gamme
+dongfeng,s50,2.0,74000.0,37000.0,essence,manuelle,6.0,>4.0,blanc,bja,avec kilometrage,4 x 4,60000.0,60387.047,-387.046875,387.046875,0.645078125,Intermediaire
+fiat,grande punto,11.0,131000.0,11909.09090909091,essence,manuelle,4.0,1.2,noir,tunis,avec kilometrage,compacte,27000.0,29778.547,-2778.546875,2778.546875,10.290914351851852,Economique
+seat,leon st,12.0,204388.0,17032.333333333332,essence,manuelle,5.0,1.2,gris,tunis,avec kilometrage,compacte,35000.0,26861.45,8138.55078125,8138.55078125,23.253002232142858,Economique
+geely,gk-gl,5.0,78000.0,15600.0,essence,automatique,5.0,1.5,rouge,sousse,avec kilometrage,4 x 4,47000.0,53779.28,-6779.28125,6779.28125,14.424002659574468,Economique
+toyota,corolla,3.0,138700.0,46233.333333333336,hybride essence,automatique,5.0,1.8,gris,tunis,avec kilometrage,4 x 4,126500.0,103267.555,23232.4453125,23232.4453125,18.365569416996046,Premium
+land rover,range rover evoque,6.0,118000.0,19666.666666666668,hybride diesel,automatique,8.0,2.0,noir,nabeul,avec kilometrage,4 x 4,137500.0,112625.914,24874.0859375,24874.0859375,18.09024431818182,Premium
+volkswagen,polo,7.0,,,essence,automatique,4.0,1.2,noir,sousse,avec kilometrage,compacte,38000.0,38545.96,-545.9609375,545.9609375,1.4367393092105263,Economique
+ssangyong,korando,12.0,430000.0,35833.333333333336,diesel,manuelle,10.0,2.0,noir,tunis,avec kilometrage,4 x 4,25000.0,47231.082,-22231.08203125,22231.08203125,88.924328125,Economique
+toyota,corolla,6.0,124000.0,20666.666666666668,essence,automatique,6.0,1.2,argent,tunis,avec kilometrage,compacte,64000.0,64753.18,-753.1796875,753.1796875,1.1768432617187499,Intermediaire
+land rover,inconnu,4.0,146000.0,36500.0,hybride essence,automatique,19.0,2.0,noir,monastir,avec kilometrage,4 x 4,179000.0,144676.75,34323.25,34323.25,19.175,Premium
+bmw,serie 4,8.0,254000.0,31750.0,essence,automatique,7.0,1.5,noir,tunis,avec kilometrage,berline,65000.0,54710.56,10289.44140625,10289.44140625,15.82990985576923,Intermediaire
+citroen,c3,9.0,90000.0,10000.0,essence,manuelle,4.0,1.2,rouge,tunis,nouveau,berline,31000.0,34472.055,-3472.0546875,3472.0546875,11.200176411290323,Economique
+ssangyong,tivoli,5.0,130000.0,26000.0,essence,manuelle,6.0,1.2,blanc,tunis,avec kilometrage,4 x 4,58000.0,51520.992,6479.0078125,6479.0078125,11.170703125000001,Intermediaire
+dacia,dokker,5.0,148500.0,29700.0,diesel,manuelle,5.0,1.5,gris,tunis,avec kilometrage,autres,32500.0,45237.41,-12737.41015625,12737.41015625,39.19203125,Economique
+seat,ibiza,13.0,920000.0,70769.23076923077,diesel,manuelle,6.0,1.6,jaune,la-manouba,avec kilometrage,berline,21000.0,33002.594,-12002.59375,12002.59375,57.15520833333333,Economique
+kia,picanto,0.0,9000.0,9000.0,essence,manuelle,4.0,<1.0,vert,tunis,nouveau,compacte,45000.0,67269.01,-22269.0078125,22269.0078125,49.48668402777778,Economique
+volkswagen,tiguan,4.0,170000.0,42500.0,hybride essence,automatique,8.0,1.4,gris,mdenine,nouveau,4 x 4,70000.0,106217.6,-36217.6015625,36217.6015625,51.73943080357143,Intermediaire
+peugeot,partner,5.0,279000.0,55800.0,diesel,manuelle,7.0,1.9,blanc,tunis,avec kilometrage,utilitaire,42000.0,52301.49,-10301.48828125,10301.48828125,24.527353050595238,Economique
+mercedes-benz,classe gle,10.0,180000.0,18000.0,diesel,automatique,12.0,2.5,bleu,ariana,avec kilometrage,4 x 4,117000.0,130045.05,-13045.046875,13045.046875,11.149612713675214,Premium
+renault,megane,21.0,270000.0,12857.142857142857,diesel,manuelle,5.0,1.5,bleu,sousse,avec kilometrage,compacte,17500.0,19886.705,-2386.705078125,2386.705078125,13.638314732142856,Economique
+volkswagen,inconnu,3.0,80000.0,26666.666666666668,essence,manuelle,,1.5,beige,sousse,avec kilometrage,inconnu,73000.0,57693.445,15306.5546875,15306.5546875,20.967883133561642,Intermediaire
+volkswagen,golf 3,30.0,,,diesel,manuelle,5.0,1.9,gris,le-kef,inconnu,berline,17000.0,20993.455,-3993.455078125,3993.455078125,23.490912224264708,Economique
+audi,a3,27.0,,,diesel,inconnu,6.0,1.9,bleu,kairouan,pieces manquantes,inconnu,10000.0,35437.777,-25437.77734375,25437.77734375,254.3777734375,Economique
+renault,megane estate,15.0,,,essence,automatique,7.0,1.5,blanc,nabeul,avec kilometrage,utilitaire,28000.0,33091.777,-5091.77734375,5091.77734375,18.18491908482143,Economique
+volkswagen,golf 4,25.0,,,diesel,manuelle,7.0,1.9,bleu,tunis,avec kilometrage,utilitaire,25000.0,19480.229,5519.771484375,5519.771484375,22.0790859375,Economique
+peugeot,expert,10.0,,,diesel,manuelle,7.0,1.9,blanc,monastir,avec kilometrage,autres,28000.0,35247.008,-7247.0078125,7247.0078125,25.88217075892857,Economique
+citroen,jumpy,10.0,233000.0,23300.0,diesel,manuelle,7.0,1.5,marron,kairouan,nouveau,autres,42000.0,40902.113,1097.88671875,1097.88671875,2.6140159970238095,Economique
+land rover,range rover sport,7.0,115000.0,16428.571428571428,essence,automatique,19.0,2.0,noir,tunis,nouveau,4 x 4,155000.0,112531.73,42468.2734375,42468.2734375,27.398886088709677,Premium
+peugeot,2008,6.0,75000.0,12500.0,essence,automatique,6.0,1.3,noir,ben-arous,avec kilometrage,berline,40000.0,57380.387,-17380.38671875,17380.38671875,43.450966796875,Economique
+volkswagen,polo,3.0,158000.0,52666.666666666664,essence,manuelle,5.0,1.4,gris,sousse,avec kilometrage,berline,48000.0,49936.574,-1936.57421875,1936.57421875,4.034529622395834,Economique
+bmw,x5,20.0,258000.0,12900.0,essence,automatique,20.0,>4.0,noir,ariana,avec kilometrage,berline,26000.0,191065.9,-165065.90625,165065.90625,634.8688701923077,Economique
+fiat,fiorino,2.0,80000.0,40000.0,diesel,manuelle,5.0,inconnu,blanc,sousse,avec kilometrage,compacte,39800.0,58574.176,-18774.17578125,18774.17578125,47.171295932788944,Economique
+renault,kangoo,26.0,,,diesel,manuelle,,1.5,gris,nabeul,nouveau,autres,100000.0,35330.92,64669.078125,64669.078125,64.669078125,Intermediaire
+volkswagen,passat,23.0,,,essence,manuelle,8.0,2.0,bleu,kasserine,avec kilometrage,berline,26000.0,22613.094,3386.90625,3386.90625,13.026562499999999,Economique
+nissan,qashqai,15.0,374000.0,24933.333333333332,diesel,manuelle,6.0,1.6,blanc,tunis,avec kilometrage,inconnu,37500.0,33150.906,4349.09375,4349.09375,11.597583333333333,Economique
+mercedes-benz,classe glc,3.0,50000.0,16666.666666666668,hybride,automatique,11.0,1.9,noir,tunis,nouveau,4 x 4,190000.0,237051.42,-47051.421875,47051.421875,24.76390625,Premium
+porsche,cayenne,14.0,,,diesel,automatique,15.0,3.0,blanc,tunis,avec kilometrage,4 x 4,100000.0,127917.13,-27917.1328125,27917.1328125,27.9171328125,Intermediaire
+skoda,fabia,4.0,120000.0,30000.0,essence,manuelle,4.0,<1.0,blanc,tunis,avec kilometrage,compacte,39800.0,40703.164,-903.1640625,903.1640625,2.269256438442211,Economique
+nissan,juke,14.0,242000.0,17285.714285714286,essence,manuelle,7.0,1.6,blanc,ariana,inconnu,4 x 4,32000.0,39104.785,-7104.78515625,7104.78515625,22.20245361328125,Economique
+toyota,inconnu,3.0,69999.0,23333.0,essence,automatique,5.0,1.2,noir,tunis,avec kilometrage,compacte,37900.0,68639.11,-30739.109375,30739.109375,81.10582948548813,Economique
+mg,ehs,3.0,,,hybride essence,automatique,8.0,1.5,gris,ben-arous,avec kilometrage,4 x 4,85000.0,105791.8,-20791.796875,20791.796875,24.4609375,Intermediaire
+renault,clio,32.0,999999.0,31249.96875,essence,inconnu,5.0,1.2,gris,bja,avec kilometrage,berline,12500.0,26687.277,-14187.27734375,14187.27734375,113.49821874999999,Economique
+citroen,berlingo,,,,inconnu,manuelle,,inconnu,inconnu,nabeul,inconnu,inconnu,32500.0,23952.873,8547.126953125,8547.126953125,26.29885216346154,Economique
+volkswagen,polo,14.0,207000.0,14785.714285714286,essence,manuelle,5.0,1.2,marron,sfax,avec kilometrage,inconnu,28000.0,30759.963,-2759.962890625,2759.962890625,9.857010323660715,Economique
+seat,leon st,5.0,96000.0,19200.0,diesel,automatique,5.0,1.6,noir,ben-arous,avec kilometrage,monospace,80000.0,79300.32,699.6796875,699.6796875,0.8745996093749999,Intermediaire
+volkswagen,touran,9.0,,,diesel,manuelle,7.0,1.6,gris,tunis,avec kilometrage,berline,65000.0,46470.254,18529.74609375,18529.74609375,28.507301682692308,Intermediaire
+volkswagen,tiguan,3.0,135000.0,45000.0,hybride essence,automatique,8.0,1.4,gris,mdenine,avec kilometrage,berline,85000.0,104044.0,-19044.0,19044.0,22.40470588235294,Intermediaire
+dacia,dokker,6.0,240000.0,40000.0,diesel,manuelle,6.0,1.4,blanc,ariana,avec kilometrage,utilitaire,26000.0,48009.676,-22009.67578125,22009.67578125,84.65259915865384,Economique
+hyundai,i10,5.0,100000.0,20000.0,essence,manuelle,4.0,<1.0,blanc,tunis,avec kilometrage,compacte,39900.0,37853.35,2046.6484375,2046.6484375,5.129444705513785,Economique
+bmw,serie 3 gt,14.0,191000.0,13642.857142857143,essence,automatique,10.0,2.0,noir,monastir,avec kilometrage,berline,53000.0,54363.18,-1363.1796875,1363.1796875,2.572037146226415,Intermediaire
+renault,clio,14.0,,,essence,manuelle,,<1.0,gris,tunis,avec kilometrage,inconnu,23000.0,24695.652,-1695.65234375,1695.65234375,7.372401494565217,Economique
+audi,a6,11.0,145000.0,13181.818181818182,essence,automatique,10.0,1.8,noir,tunis,avec kilometrage,berline,65000.0,61039.785,3960.21484375,3960.21484375,6.092638221153846,Intermediaire
+renault,clio,,,,inconnu,manuelle,,1.4,bleu,mahdia,nouveau,inconnu,12000.0,24656.344,-12656.34375,12656.34375,105.46953125,Economique
+mercedes-benz,classe c,14.0,135000.0,9642.857142857143,essence,manuelle,9.0,1.8,bleu,ben-arous,avec kilometrage,berline,54000.0,49256.836,4743.1640625,4743.1640625,8.783637152777777,Intermediaire
+mercedes-benz,classe glc,4.0,103000.0,25750.0,hybride essence,automatique,12.0,2.0,gris,tunis,inconnu,4 x 4,135000.0,160981.61,-25981.609375,25981.609375,19.245636574074073,Premium
+fiat,doblo,4.0,,,diesel,automatique,5.0,1.3,blanc,ariana,avec kilometrage,utilitaire,30500.0,79782.48,-49282.4765625,49282.4765625,161.58189036885247,Economique
+bmw,x1,10.0,143000.0,14300.0,essence,automatique,,1.5,noir,tunis,avec kilometrage,autres,67000.0,48563.395,18436.60546875,18436.60546875,27.51732159514925,Intermediaire
+audi,a4,15.0,180000.0,12000.0,essence,automatique,18.0,1.7,noir,tunis,avec kilometrage,berline,50000.0,68808.37,-18808.3671875,18808.3671875,37.616734375,Economique
+renault,kangoo,17.0,,,diesel,manuelle,6.0,1.5,camel,ariana,avec kilometrage,monospace,30000.0,15190.258,14809.7421875,14809.7421875,49.36580729166667,Economique
+dacia,duster,4.0,130000.0,32500.0,diesel,manuelle,5.0,1.5,bleu,nabeul,avec kilometrage,autres,61000.0,47804.39,13195.609375,13195.609375,21.632146516393444,Intermediaire
+volkswagen,golf 6,15.0,224000.0,14933.333333333334,essence,manuelle,7.0,1.2,noir,tunis,avec kilometrage,berline,37000.0,33161.734,3838.265625,3838.265625,10.37369087837838,Economique
+toyota,prado,10.0,130000.0,13000.0,essence,automatique,,2.7,blanc,gabs,rs,4 x 4,190000.0,56903.285,133096.71484375,133096.71484375,70.05090254934211,Premium
+mercedes-benz,classe glc,10.0,115000.0,11500.0,diesel,automatique,9.0,inconnu,noir,gabs,avec kilometrage,4 x 4,135000.0,109336.47,25663.53125,25663.53125,19.010023148148147,Premium
+hyundai,i20,3.0,130000.0,43333.333333333336,essence,manuelle,5.0,1.2,rouge,tunis,avec kilometrage,berline,45800.0,44315.766,1484.234375,1484.234375,3.240686408296943,Economique
+renault,clio,17.0,286000.0,16823.529411764706,essence,automatique,5.0,1.2,gris,tunis,nouveau,compacte,27500.0,29028.32,-1528.3203125,1528.3203125,5.557528409090909,Economique
+ford,kuga,5.0,83000.0,16600.0,essence,automatique,7.0,1.2,blanc,tunis,avec kilometrage,compacte,63000.0,59425.336,3574.6640625,3574.6640625,5.6740699404761905,Intermediaire
+nissan,micra,10.0,89000.0,8900.0,essence,manuelle,5.0,inconnu,blanc,tunis,inconnu,inconnu,29000.0,35385.086,-6385.0859375,6385.0859375,22.01753771551724,Economique
+ford,mondeo,28.0,250000.0,8928.57142857143,diesel,manuelle,5.0,1.8,vert,monastir,avec kilometrage,compacte,12000.0,20662.297,-8662.296875,8662.296875,72.18580729166668,Economique
+mercedes-benz,classe gla,7.0,111000.0,15857.142857142857,essence,automatique,7.0,3.0,blanc,ariana,avec kilometrage,compacte,95000.0,91174.15,3825.8515625,3825.8515625,4.027212171052631,Intermediaire
+audi,q3,,132000.0,,hybride,automatique,,inconnu,noir,mdenine,avec kilometrage,inconnu,115000.0,79371.68,35628.3203125,35628.3203125,30.98114809782609,Premium
+mahindra,hover,2.0,79000.0,39500.0,essence,manuelle,6.0,1.2,noir,kairouan,avec kilometrage,4 x 4,43000.0,66428.67,-23428.671875,23428.671875,54.485283430232556,Economique
+citroen,c3,9.0,138000.0,15333.333333333334,essence,manuelle,4.0,1.2,blanc,ariana,avec kilometrage,compacte,33000.0,32182.375,817.625,817.625,2.477651515151515,Economique
+renault,laguna,31.0,280000.0,9032.258064516129,essence,manuelle,9.0,1.8,vert,kasserine,avec kilometrage,autres,17000.0,21660.371,-4660.37109375,4660.37109375,27.41394761029412,Economique
+volkswagen,golf 4,25.0,300000.0,12000.0,diesel,manuelle,7.0,1.4,gris,bizerte,avec kilometrage,compacte,21000.0,27170.646,-6170.646484375,6170.646484375,29.38403087797619,Economique
+volkswagen,passat,19.0,450000.0,23684.21052631579,diesel,manuelle,6.0,1.9,argent,ariana,nouveau,compacte,29500.0,28534.54,965.4609375,965.4609375,3.2727489406779666,Economique
+ford,fiesta,17.0,343642.0,20214.235294117647,essence,manuelle,5.0,1.2,blanc,tunis,avec kilometrage,compacte,22000.0,21390.223,609.77734375,609.77734375,2.771715198863636,Economique
+kia,rio,7.0,,,essence,manuelle,5.0,1.2,rouge,gabs,avec kilometrage,compacte,48000.0,30223.953,17776.046875,17776.046875,37.03343098958333,Economique
+renault,trafic,18.0,,,diesel,manuelle,6.0,2.2,jaune,tunis,avec kilometrage,compacte,11500.0,20449.068,-8949.068359375,8949.068359375,77.81798573369565,Economique
+mini,cooper,16.0,300000.0,18750.0,diesel,manuelle,5.0,1.6,rouge,sfax,avec kilometrage,compacte,23971.0,44072.297,-20101.296875,20101.296875,83.85673052855533,Economique
+bmw,serie 5,13.0,,,essence,automatique,10.0,2.0,noir,tunis,avec kilometrage,berline,60000.0,61635.07,-1635.0703125,1635.0703125,2.7251171875,Intermediaire
+peugeot,206+,15.0,170000.0,11333.333333333334,essence,manuelle,4.0,1.1,gris,sfax,avec kilometrage,berline,26000.0,22833.492,3166.5078125,3166.5078125,12.178876201923076,Economique
+citroen,c5,4.0,27000.0,6750.0,hybride essence,inconnu,10.0,1.6,gris,monastir,inconnu,berline,92000.0,123845.99,-31845.9921875,31845.9921875,34.615208899456526,Intermediaire
+audi,a6,18.0,198000.0,11000.0,essence,automatique,10.0,2.0,noir,mdenine,avec kilometrage,berline,34800.0,37612.918,-2812.91796875,2812.91796875,8.083097611350574,Economique
+audi,a3,12.0,142200.0,11850.0,essence,manuelle,10.0,1.8,noir,sfax,avec kilometrage,berline,59000.0,49228.85,9771.1484375,9771.1484375,16.561268538135593,Intermediaire
+citroen,c4,16.0,213000.0,13312.5,essence,manuelle,6.0,inconnu,noir,gabs,avec kilometrage,inconnu,24000.0,21963.3,2036.69921875,2036.69921875,8.486246744791668,Economique
+peugeot,206+,,,,diesel,manuelle,4.0,1.2,gris,ben-arous,avec kilometrage,berline,20000.0,30260.246,-10260.24609375,10260.24609375,51.301230468750006,Economique
+land rover,range rover,7.0,106000.0,15142.857142857143,diesel,automatique,11.0,2.0,noir,tunis,inconnu,4 x 4,165000.0,120170.3,44829.703125,44829.703125,27.169517045454544,Premium
+ford,fiesta,14.0,,,essence,automatique,5.0,1.2,argent,tunis,nouveau,compacte,24800.0,32348.13,-7548.130859375,7548.130859375,30.436011529737904,Economique
+kia,rio,9.0,274000.0,30444.444444444445,essence,manuelle,5.0,1.2,noir,ben-arous,inconnu,berline,41000.0,32854.043,8145.95703125,8145.95703125,19.86818788109756,Economique
+renault,fluence,12.0,396000.0,33000.0,diesel,manuelle,6.0,1.5,gris,tunis,avec kilometrage,berline,33000.0,29231.635,3768.365234375,3768.365234375,11.419288589015151,Economique
+mercedes-benz,classe c,11.0,184000.0,16727.272727272728,essence,automatique,14.0,2.0,noir,tunis,avec kilometrage,berline,80000.0,75654.13,4345.8671875,4345.8671875,5.432333984375,Intermediaire
+hyundai,i10,11.0,129000.0,11727.272727272728,essence,manuelle,,inconnu,noir,tunis,avec kilometrage,inconnu,30000.0,35352.84,-5352.83984375,5352.83984375,17.842799479166665,Economique
+mercedes-benz,classe gle,4.0,120000.0,30000.0,hybride,automatique,11.0,2.0,noir,sousse,nouveau,4 x 4,235000.0,224954.19,10045.8125,10045.8125,4.2748138297872345,Luxe
+peugeot,207,14.0,240000.0,17142.85714285714,essence,manuelle,5.0,1.4,noir,ben-arous,avec kilometrage,compacte,23500.0,22078.332,1421.66796875,1421.66796875,6.0496509308510635,Economique
+mercedes-benz,classe glc,3.0,135000.0,45000.0,hybride essence,automatique,12.0,2.5,blanc,mdenine,avec kilometrage,berline,155000.0,144702.94,10297.0625,10297.0625,6.643266129032257,Premium
+renault,clio,3.0,,,essence,manuelle,5.0,<1.0,bleu,la-manouba,avec kilometrage,compacte,38500.0,43068.707,-4568.70703125,4568.70703125,11.866771509740259,Economique
+mercedes-benz,classe gla,5.0,90000.0,18000.0,hybride essence,automatique,8.0,1.3,blanc,ariana,avec kilometrage,berline,118000.0,131507.2,-13507.203125,13507.203125,11.446782309322035,Premium
+chery,tiggo,3.0,160000.0,53333.333333333336,essence,automatique,6.0,1.2,noir,ariana,nouveau,berline,41000.0,48966.73,-7966.73046875,7966.73046875,19.43104992378049,Economique
+inconnu,inconnu,3.0,40000.0,13333.333333333334,essence,automatique,,inconnu,blanc,tunis,inconnu,inconnu,60000.0,68516.984,-8516.984375,8516.984375,14.194973958333335,Intermediaire
+volkswagen,passat cc,15.0,317000.0,21133.333333333332,diesel,automatique,8.0,2.0,beige,ariana,avec kilometrage,berline,35000.0,44202.37,-9202.37109375,9202.37109375,26.292488839285717,Economique
+renault,clio,5.0,100000.0,20000.0,essence,manuelle,4.0,<1.0,bleu,tunis,avec kilometrage,compacte,40000.0,36486.223,3513.77734375,3513.77734375,8.784443359374999,Economique
+mazda,bt-50,,165.0,,diesel,manuelle,9.0,2.0,blanc,ariana,avec kilometrage,pick up,55000.0,65518.8,-10518.80078125,10518.80078125,19.125092329545453,Intermediaire
+opel,corsa,,,,diesel,manuelle,,>4.0,bleu,tunis,non dedouanne,autres,13000.0,36466.176,-23466.17578125,23466.17578125,180.50904447115386,Economique
+suzuki,swift,3.0,8500.0,2833.3333333333335,hybride,manuelle,4.0,1.2,rouge,sousse,nouveau,compacte,67000.0,61920.8,5079.19921875,5079.19921875,7.580894356343284,Intermediaire
+ford,focus c-max,8.0,162500.0,20312.5,essence,automatique,7.0,<1.0,gris,nabeul,avec kilometrage,berline,45000.0,45494.523,-494.5234375,494.5234375,1.098940972222222,Economique
+nissan,micra,4.0,35000.0,8750.0,essence,manuelle,5.0,<1.0,gris,ben-arous,avec kilometrage,compacte,34500.0,46678.45,-12178.44921875,12178.44921875,35.299852807971014,Economique
+ford,fiesta,12.0,,,essence,manuelle,5.0,1.4,autre,bizerte,avec kilometrage,autres,28000.0,25601.625,2398.375,2398.375,8.565625,Economique
+ford,fiesta,9.0,,,essence,manuelle,5.0,inconnu,gris,ariana,avec kilometrage,inconnu,33800.0,31951.512,1848.48828125,1848.48828125,5.468900240384615,Economique
+volkswagen,t-roc,5.0,162000.0,32400.0,essence,manuelle,6.0,<1.0,noir,sousse,nouveau,4 x 4,74000.0,64375.254,9624.74609375,9624.74609375,13.006413640202702,Intermediaire
+toyota,yaris,12.0,117000.0,9750.0,essence,manuelle,5.0,1.3,beige,tunis,avec kilometrage,berline,41000.0,35248.094,5751.90625,5751.90625,14.029039634146342,Economique
+peugeot,308,13.0,,,diesel,manuelle,5.0,1.5,gris,tunis,avec kilometrage,autres,25000.0,23275.45,1724.55078125,1724.55078125,6.898203125,Economique
+renault,capture,10.0,77000.0,7700.0,essence,automatique,6.0,1.2,beige,ben-arous,avec kilometrage,compacte,45000.0,48345.645,-3345.64453125,3345.64453125,7.434765625000001,Economique
+bmw,serie 5,19.0,246000.0,12947.368421052632,essence,automatique,13.0,>4.0,gris,ben-arous,avec kilometrage,berline,44000.0,40669.742,3330.2578125,3330.2578125,7.568767755681819,Economique
+mercedes-benz,inconnu,51.0,,,diesel,inconnu,,inconnu,inconnu,tunis,inconnu,inconnu,19000.0,48246.8,-29246.80078125,29246.80078125,153.9305304276316,Economique
+opel,kadett,34.0,133000.0,3911.764705882353,essence,manuelle,5.0,1.4,rouge,sfax,avec kilometrage,berline,6500.0,15403.38,-8903.3798828125,8903.3798828125,136.97507512019232,Economique
+seat,ibiza,15.0,215000.0,14333.333333333334,essence,manuelle,5.0,1.2,gris,ariana,avec kilometrage,compacte,28497.0,26079.81,2417.189453125,2417.189453125,8.482259371600518,Economique
+kia,sorento,1.0,63.0,63.0,essence,automatique,6.0,1.5,gris,tunis,nouveau,inconnu,75000.0,95240.84,-20240.84375,20240.84375,26.987791666666666,Intermediaire
+porsche,inconnu,1.0,21000.0,21000.0,electrique,automatique,,inconnu,gris,tunis,avec kilometrage,inconnu,285000.0,354603.28,-69603.28125,69603.28125,24.42220394736842,Luxe
+hyundai,bayon,3.0,25000.0,8333.333333333334,essence,manuelle,5.0,inconnu,vert,tunis,avec kilometrage,autres,68000.0,46169.664,21830.3359375,21830.3359375,32.10343520220588,Intermediaire
+mercedes-benz,classe c coupe,14.0,230000.0,16428.571428571428,diesel,manuelle,7.0,2.0,noir,monastir,avec kilometrage,compacte,49000.0,41995.63,7004.37109375,7004.37109375,14.294634885204083,Economique
+inconnu,inconnu,,,,inconnu,manuelle,,inconnu,bleu,nabeul,pieces manquantes,inconnu,4000.0,22044.482,-18044.482421875,18044.482421875,451.112060546875,Economique
+audi,q7,7.0,100000.0,14285.714285714286,diesel,automatique,15.0,3.5,noir,sousse,avec kilometrage,autres,190000.0,102247.195,87752.8046875,87752.8046875,46.18568667763158,Premium
+chevrolet,ssr,5.0,237000.0,47400.0,essence,automatique,5.0,1.2,noir,ben-arous,avec kilometrage,berline,41000.0,45028.223,-4028.22265625,4028.22265625,9.824933307926829,Economique
+fiat,grande punto,13.0,236000.0,18153.846153846152,essence,manuelle,4.0,1.2,blanc,tunis,avec kilometrage,compacte,24890.0,25153.412,-263.412109375,263.412109375,1.0583049794094013,Economique
+audi,q7,6.0,140000.0,23333.333333333332,hybride essence,automatique,23.0,inconnu,noir,tataouine,avec kilometrage,4 x 4,205000.0,142453.55,62546.453125,62546.453125,30.51046493902439,Luxe
+byd,inconnu,1.0,25000.0,25000.0,hybride essence,automatique,,1.5,gris,tunis,nouveau,inconnu,80000.0,125970.91,-45970.90625,45970.90625,57.463632812499995,Intermediaire
+mercedes-benz,classe a,6.0,45800.0,7633.333333333333,essence,automatique,7.0,1.4,noir,tunis,avec kilometrage,berline,85000.0,116101.23,-31101.2265625,31101.2265625,36.58967830882353,Intermediaire

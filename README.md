@@ -1,133 +1,132 @@
+# 🚘 AutoPredict TN V3
 
-# 🚘 AutoPredict TN
+## Prédiction intelligente des prix automobiles sur le marché tunisien
 
-### Intelligent Car Price Prediction — Tunisian Market
+**Réalisé par : Ala Bouzidi**
 
-## 1. Présentation du projet
+## Présentation du projet
 
-AutoPredict TN est une application intelligente
-d'estimation des prix automobiles sur le marché
-tunisien, basée sur le Machine Learning et
-l'intelligence artificielle explicable (XAI).
+AutoPredict TN est une solution de Machine Learning permettant d'estimer les prix affichés des véhicules automobiles en Tunisie à partir de leurs caractéristiques techniques et commerciales.
 
-## 2. Objectifs
+Le projet suit la méthodologie CRISP-DM et intègre le Web Scraping, l'analyse exploratoire, la préparation des données, la modélisation prédictive, l'intelligence artificielle explicable et le déploiement avec Streamlit.
 
-- Collecter des annonces automobiles réelles.
-- Détecter et corriger les anomalies.
-- Identifier les facteurs influençant les prix.
-- Comparer plusieurs modèles de régression.
-- Prédire les prix des véhicules.
-- Expliquer les prédictions avec SHAP.
-- Déployer une application interactive.
+## Dataset
 
-## 3. Source des données
+- Source : Tayara.tn.
+- Nombre d'annonces après enrichissement : 1 292.
+- Nombre d'observations finales : 634.
+- Variables explicatives : 13.
+- Variable cible : prix automobile en dinars tunisiens.
+- Catégories de marques : 39.
+- Ensemble d'entraînement : 507 observations.
+- Ensemble de test : 127 observations.
 
-Source : Tayara.tn
+## Méthodologie
 
-Méthode : Web Scraping avec Requests et BeautifulSoup.
+1. Business Understanding.
+2. Data Understanding.
+3. Data Preparation.
+4. Modeling.
+5. Evaluation et Explainable AI.
+6. Deployment.
 
-### Évolution du dataset
+## Modèles étudiés
 
-| Phase | Nombre d'annonces |
-|---|---:|
-| Collecte initiale | 600 |
-| Collecte complémentaire | 1134 |
-| Enrichissement haut de gamme | 1292 |
-| Dataset validé et nettoyé | 634 |
+- Dummy Regressor.
+- Linear Regression.
+- Ridge Regression.
+- Random Forest.
+- XGBoost.
+- Variantes logarithmiques.
+- Modèles optimisés avec GridSearchCV.
+- XGBoost avec et sans localisation.
 
-Le dataset final contient 13 variables explicatives
-et une variable cible : le prix en dinars tunisiens.
+Le modèle final retenu est XGBoost V3 optimisé avec localisation corrigée.
 
-## 4. Méthodologie CRISP-DM
+## Performances
 
-1. Business Understanding
-2. Data Understanding
-3. Data Preparation
-4. Modeling
-5. Evaluation
-6. Deployment
+| Métrique | Baseline | XGBoost V2 | V3 corrigé | V3 optimisé |
+|---|---:|---:|---:|---:|
+| MAE (DT) | 31 737,34 | 15 367,89 | 16 765,03 | 15 926,56 |
+| RMSE (DT) | 52 618,27 | 24 777,77 | 28 502,54 | 27 888,42 |
+| R² | −0,118 | 0,752 | 0,672 | 0,686 |
+| MAPE (%) | 65,65 | 39,78 | 41,57 | 38,34 |
 
-## 5. Modèles étudiés
+Le modèle final réduit la MAE d'environ 49,82 % par rapport à la Baseline.
 
-- Dummy Regressor (Baseline)
-- Linear Regression
-- Ridge Regression
-- Random Forest
-- XGBoost
-- Modèles avec transformation logarithmique
+## Explainable AI et audit scientifique
 
-Le modèle final retenu est XGBoost.
+Les méthodes Permutation Importance et SHAP ont été utilisées pour interpréter les prédictions du modèle.
 
-## 6. Résultats
+L'analyse SHAP a révélé une anomalie d'extraction de la localisation concernant 70 annonces. Les localisations ont été corrigées à partir des URLs originales.
 
-| Indicateur | Baseline | XGBoost |
-|---|---:|---:|
-| MAE (DT) | 31737.34 | 15367.89 |
-| RMSE (DT) | 52618.27 | 24777.78 |
-| R² | -0.118 | 0.752 |
-| MAPE | - | 39.78 % |
+Après correction et optimisation, l'âge du véhicule, la puissance fiscale et la marque constituent les principales variables prédictives selon Permutation Importance.
 
-## 7. Organisation du projet
+## Fonctionnalités de l'application
 
-- 01_web_scraping.ipynb : collecte des données
-- 02_data_understanding.ipynb : analyse exploratoire
-- 03_data_preparation_v3.ipynb : préparation finale
-- 04_modeling_v2.ipynb : entraînement et évaluation
-- data/ : datasets et fichiers de collecte
-- models/ : modèle entraîné et performances
-- archives/ : anciennes versions du projet
-- app.py : application Streamlit
-- requirements.txt : dépendances Python
-- README.md : documentation du projet
+- Tableau de bord interactif.
+- Estimation personnalisée du prix automobile.
+- Sélection dynamique du modèle selon la marque.
+- Calcul automatique de l'âge et du kilométrage annuel.
+- Explication individuelle avec SHAP.
+- Analyse du marché par marque, gamme et localisation.
+- Comparaison des performances.
+- Exportation des estimations en PDF.
+- Exportation des données filtrées en CSV.
+- Audit scientifique de la qualité du modèle.
 
-## 8. Fonctionnalités
+## Technologies utilisées
 
-- Estimation personnalisée du prix automobile
-- Sélection dynamique de la marque et du modèle
-- Identification de la gamme automobile
-- Comparaison avec des annonces similaires
-- Explicabilité individuelle avec SHAP
-- Dashboard interactif
-- Analyse des performances
-- Exportation des estimations en PDF
+Python, Pandas, NumPy, BeautifulSoup, Requests, Scikit-learn, XGBoost, SHAP, Matplotlib, Seaborn, Plotly, Streamlit, Joblib, ReportLab, Git et GitHub.
 
-## 9. Installation
+## Installation
 
-Depuis la racine du projet :
+Installer les dépendances :
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-## 10. Exécution de l'application
+Lancer l'application :
 
 ```bash
-python -m streamlit run app.py
+python -m streamlit run app_v3.py
 ```
 
-Adresse locale : http://localhost:8501
+Adresse locale :
 
-Le dataset nettoyé et le modèle entraîné doivent
-être disponibles dans leurs dossiers respectifs.
+http://localhost:8501
 
-## 11. Limites
+Les fichiers du dataset corrigé et du modèle sauvegardé doivent être disponibles dans les dossiers data et models.
 
-- Les prix correspondent aux annonces affichées
-  et non aux transactions réellement effectuées.
-- Certaines caractéristiques sont manquantes.
-- Les véhicules de luxe sont peu représentés.
-- Le MAPE global reste relativement élevé.
-- Le dataset ne représente pas nécessairement
-  l'ensemble du marché automobile tunisien.
-- Une validation indépendante est recommandée.
+## Organisation du projet
 
-## 12. Perspectives
+```text
+projet_voitures/
+├── data/
+├── models/
+├── figures/
+├── 01_web_scraping.ipynb
+├── 02_data_understanding.ipynb
+├── 03_data_preparation_v3.ipynb
+├── 04_modeling_v2.ipynb
+├── 04_modeling_v3.ipynb
+├── app.py
+├── app_v3.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-- Automatisation de la collecte des annonces
-- Enrichissement régulier du dataset
-- Amélioration de la précision prédictive
-- Quantification de l'incertitude
-- Déploiement en ligne
+## Limites et perspectives
 
----
-Projet académique — Machine Learning 2026/2027
+- Taille et représentativité limitées du dataset.
+- Faible effectif des véhicules de luxe.
+- Différence entre prix affichés et prix de transaction.
+- Erreurs prédictives encore importantes pour certaines observations.
+- Nécessité d'une validation indépendante sur de nouvelles annonces.
+- Enrichissement et actualisation périodique des données.
+
+## Conclusion
+
+AutoPredict TN constitue un prototype d'aide à la décision associant Machine Learning, analyse de données et intelligence artificielle explicable pour le marché automobile tunisien.
